@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSC Coin | Official</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101010;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #1d1d1d;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid #b88a24;
+    }
+
+    img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    h1 {
+      color: #e7b844;
+      font-size: 36px;
+    }
+
+    .details {
+      text-align: left;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      background: #d6a52e;
+      color: #111;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #f2c75c;
+    }
+
+    a {
+      color: #e7b844;
+    }
+
+    .note {
+      color: #bbb;
+      font-size: 13px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <img
+      src="https://raw.githubusercontent.com/skosama20-stack/osc-coin-assets/main/osc_coin_logo_512.png"
+      alt="OSC Coin Logo"
+    >
+
+    <h1>OSC Coin</h1>
+    <p>Digital Payment Token</p>
+
+    <div class="details">
+      <p><b>Token Name:</b> osc Coin</p>
+      <p><b>Symbol:</b> OSC</p>
+      <p><b>Total Supply:</b> 1,000,000,000</p>
+      <p><b>Network:</b> BNB Smart Chain Testnet</p>
+      <p><b>Chain ID:</b> 97</p>
+      <p><b>Contract:</b><br>
+        0x4855193E744A67701821D38e40d7Bc697aF1E3E8
+      </p>
+    </div>
+
+    <button onclick="addOSC()">Add OSC to MetaMask</button>
+
+    <p>
+      <a href="https://testnet.bscscan.com/address/0x4855193E744A67701821D38e40d7Bc697aF1E3E8"
+         target="_blank">View Contract on BscScan</a>
+    </p>
+
+    <p class="note">
+      OSC Coin is currently deployed on BNB Smart Chain Testnet.
+      This is a test token and has no guaranteed monetary value.
+    </p>
+
+  </div>
+
+  <script>
+    async function addOSC() {
+      if (!window.ethereum) {
+        alert("Please install or open MetaMask first.");
+        return;
+      }
+
+      try {
+        const chainId = await window.ethereum.request({
+          method: "eth_chainId"
+        });
+
+        if (chainId !== "0x61") {
+          alert("Please switch MetaMask to BNB Smart Chain Testnet first.");
+          return;
+        }
+
+        await window.ethereum.request({
+          method: "wallet_watchAsset",
+          params: {
+            type: "ERC20",
+            options: {
+              address: "0x4855193E744A67701821D38e40d7Bc697aF1E3E8",
+              symbol: "OSC",
+              decimals: 18,
+              image: "https://raw.githubusercontent.com/skosama20-stack/osc-coin-assets/main/osc_coin_logo_512.png"
+            }
+          }
+        });
+
+      } catch (error) {
+        alert("Could not add OSC token: " + error.message);
+      }
+    }
+  </script>
+</body>
+</html>
