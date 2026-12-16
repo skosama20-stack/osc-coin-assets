@@ -6,5 +6,6 @@
   "image": "https://raw.githubusercontent.com/skosama20-stack/osc-coin-assets/main/osc_coin_logo_512.png",
   "decimals": 18,
   "chainId": 97,
-  "standard": "BEP20"
+  "standard": "BEP20",
+  "contractAddress": "0x4855193E744A67701821D38e40d7Bc697aF1E3E8"
 }
