@@ -1,0 +1,10 @@
+
+{
+  "name": "osc Coin",
+  "symbol": "OSC",
+  "description": "OSC Coin is a payment token deployed on BNB Smart Chain Testnet.",
+  "image": "https://raw.githubusercontent.com/skosama20-stack/osc-coin-assets/main/osc_coin_logo_512.png",
+  "decimals": 18,
+  "chainId": 97,
+  "standard": "BEP20"
+}
